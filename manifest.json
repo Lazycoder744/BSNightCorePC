@@ -3,7 +3,7 @@
   "id": "BSNightcore",
   "name": "BSNightCorePC",
   "author": "Lazycoder744",
-  "version": "1.0.0",
+  "version": "1.2.1",
   "description": "BSNightCore ported to PC! Enjoy all speeds without compensation :)",
   "gameVersion": "1.47.0",
   "dependsOn": {

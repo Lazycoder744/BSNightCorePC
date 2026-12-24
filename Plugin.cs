@@ -28,7 +28,15 @@ namespace BSNightcore
         public void OnApplicationStart()
         {
             Log.Info("BSNightcore starting...");
-            HarmonyInstance.PatchAll(Assembly.GetExecutingAssembly());
+            try
+            {
+                HarmonyInstance.PatchAll(Assembly.GetExecutingAssembly());
+            }
+            catch (System.Exception ex)
+            {
+                Log.Error("BSNightcore: PatchAll failed: " + ex);
+            }
+            HarmonyPatches.DynamicPatches.Apply(HarmonyInstance);
             Log.Info("BSNightcore started!");
         }
 

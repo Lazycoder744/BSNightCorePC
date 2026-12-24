@@ -39,7 +39,7 @@ namespace BSNightcore.HarmonyPatches
         {
             if (AudioManagerHolder.Instance != null)
             {
-                AudioManagerHolder.Instance.musicSpeed = 1f;
+                AudioManagerHolder.SetMusicSpeed(1f);
             }
         }
     }
@@ -63,8 +63,8 @@ namespace BSNightcore.HarmonyPatches
 
             float multiplier = gameplayModifiers.songSpeedMul;
 
-            AudioManagerHolder.Instance.musicSpeed = multiplier;
-            AudioManagerHolder.Instance.musicPitch = 1f;
+            AudioManagerHolder.SetMusicSpeed(multiplier);
+            AudioManagerHolder.SetMusicPitch(1f);
         }
     }
 }

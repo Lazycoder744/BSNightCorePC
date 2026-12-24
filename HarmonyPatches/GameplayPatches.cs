@@ -17,10 +17,11 @@ namespace BSNightcore.HarmonyPatches
         {
             if (!PluginConfig.Instance.ModEnabled) return;
 
-            var audioManager = _audioManagerField.GetValue(__instance) as AudioManagerSO;
+            var audioManager = _audioManagerField?.GetValue(__instance);
             if (audioManager != null)
             {
-                audioManager.musicPitch = 1f;
+                AudioManagerHolder.SetProperty(audioManager, "musicPitch", 1f);
+                DynamicPatches.EnsureAudioManagerPatched(audioManager.GetType());
             }
         }
     }
@@ -37,18 +38,18 @@ namespace BSNightcore.HarmonyPatches
 
         static void Postfix(SettingsApplicatorSO __instance)
         {
-            var audioManager = _audioManagerField.GetValue(__instance) as AudioManagerSO;
+            var audioManager = _audioManagerField?.GetValue(__instance);
             if (audioManager != null)
             {
                 AudioManagerHolder.Instance = audioManager;
+                DynamicPatches.EnsureAudioManagerPatched(audioManager.GetType());
             }
         }
     }
 
-    [HarmonyPatch(typeof(AudioManagerSO), "set_musicPitch")]
-    public class AudioManagerPitchPatch
+    public static class AudioManagerPitchPatch
     {
-        static bool Prefix(ref float value)
+        public static bool Prefix(ref float value)
         {
             if (!PluginConfig.Instance.ModEnabled) return true;
             value = 1f;

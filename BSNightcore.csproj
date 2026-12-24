@@ -15,6 +15,7 @@
     <DebugSymbols>true</DebugSymbols>
     <DebugType>portable</DebugType>
     <BeatSaberDir>$(BeatSaberDir)</BeatSaberDir>
+    <TargetGameVersion Condition="'$(TargetGameVersion)' == ''">1.47.0</TargetGameVersion>
     <BSMTProjectType>BSIPA</BSMTProjectType>
     <AppOutputBase>$(MSBuildProjectDirectory)\</AppOutputBase>
     <ErrorReport>prompt</ErrorReport>
@@ -140,14 +141,30 @@
     <Compile Include="HarmonyPatches\MenuPatches.cs" />
     <Compile Include="HarmonyPatches\PreviewPatches.cs" />
     <Compile Include="HarmonyPatches\AudioTimeSyncPatches.cs" />
+    <Compile Include="HarmonyPatches\DynamicPatches.cs" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="manifest.json" />
+    <EmbeddedResource Include="$(IntermediateOutputPath)manifest.json">
+      <LogicalName>BSNightcore.manifest.json</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="BSNightcoreView.bsml" />
   </ItemGroup>
+  <Target Name="GenerateManifest" BeforeTargets="CoreCompile">
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <PropertyGroup>
+      <_ManifestSource>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\manifest.json'))</_ManifestSource>
+      <_ManifestText>$(_ManifestSource.Replace('1.47.0', '$(TargetGameVersion)'))</_ManifestText>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(IntermediateOutputPath)manifest.json" Lines="$(_ManifestText)" Overwrite="true" />
+  </Target>
   <ItemGroup>
     <PackageReference Include="BeatSaberModdingTools.Tasks">
       <Version>2.0.0-beta1</Version>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies">
+      <Version>1.0.3</Version>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>

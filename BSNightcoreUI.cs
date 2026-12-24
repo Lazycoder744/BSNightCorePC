@@ -24,8 +24,8 @@ namespace BSNightcore
                 
                 if (!value && AudioManagerHolder.Instance != null)
                 {
-                    AudioManagerHolder.Instance.musicSpeed = 1f;
-                    AudioManagerHolder.Instance.musicPitch = 1f;
+                    AudioManagerHolder.SetMusicSpeed(1f);
+                    AudioManagerHolder.SetMusicPitch(1f);
                 }
             }
         }

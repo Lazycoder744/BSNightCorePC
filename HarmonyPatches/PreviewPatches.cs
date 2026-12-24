@@ -36,7 +36,9 @@ namespace BSNightcore.HarmonyPatches
         }
     }
 
-    [HarmonyPatch(typeof(LevelCollectionViewController), "UnloadPreviewAudioClip")]
+    // Newer versions removed LevelCollectionViewController.UnloadPreviewAudioClip,
+    // but both old and new call this extension when the preview is unloaded.
+    [HarmonyPatch(typeof(AudioClipAsyncLoaderExtensions), "UnloadPreview")]
     public class UnloadPreviewPatch
     {
         private static FieldInfo _previewDurationField;
@@ -46,12 +48,13 @@ namespace BSNightcore.HarmonyPatches
             _previewDurationField = typeof(BeatmapLevel).GetField("previewDuration", BindingFlags.Instance | BindingFlags.Public);
         }
 
-        static void Prefix(BeatmapLevel level)
+        static void Prefix(BeatmapLevel __1)
         {
+            if (__1 == null) return;
             var cache = SongPlayerCrossFadePatch.GetCache();
-            if (cache.ContainsKey(level.levelID) && _previewDurationField != null)
+            if (cache.ContainsKey(__1.levelID) && _previewDurationField != null)
             {
-                _previewDurationField.SetValue(level, cache[level.levelID]);
+                _previewDurationField.SetValue(__1, cache[__1.levelID]);
             }
         }
     }

@@ -34,10 +34,10 @@ namespace BSNightcore.HarmonyPatches
         }
     }
 
-    [HarmonyPatch(typeof(AudioTimeSyncController), "set_timeScale")]
+    // Applied dynamically: 1.40 has no timeScale setter, newer versions have SetTimeScale.
     public class AudioTimeSyncControllerTimeScalePatch
     {
-        static void Postfix(AudioTimeSyncController __instance)
+        public static void Postfix(AudioTimeSyncController __instance)
         {
             AudioTimeSyncHelper.RemovePitchCompensation(__instance);
         }
